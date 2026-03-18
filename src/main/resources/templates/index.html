@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Todo List</title>
+</head>
+<body>
+<h1>My Todo List</h1>
+
+<form th:action="@{/add}" th:object="${newTodo}" method="POST">
+  <input th:field = "*{title}" placeholder="เพิ่มงานใหม่..."/>
+  <button type="submit">เพิ่ม</button>
+</form>
+
+<ul>
+  <li th:each = "todo : ${todos}">
+    <span th:text = "${todo.title}"></span>
+    <a th:href="@{/delete/{id}(id=${todo.id})}">ลบ</a>
+  </li>
+</ul>
+</body>
+
+</html>
